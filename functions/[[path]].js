@@ -24,6 +24,6 @@ export async function onRequest(context) {
   if (!GONE.has(slug)) return context.next();
   return new Response('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>410 – strona usunięta</title><p>Ta strona została trwale usunięta. <a href="/">AP Dent Piaseczno</a></p>', {
     status: 410,
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' },
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex', 'Cache-Control': 'no-store' },
   });
 }
