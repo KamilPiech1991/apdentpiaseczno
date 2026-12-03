@@ -71,30 +71,3 @@ if (top) {
   popup.querySelector('.promo-popup-close').addEventListener('click', hide);
   popup.addEventListener('click', (e) => { if (e.target === popup) hide(); });
 })();
-
-// Formularz kontaktowy w stopce -> /api/kontakt (Cloudflare Pages Function)
-document.querySelectorAll('form[data-contact]').forEach((form) => {
-  const out = form.querySelector('.wpcf7-response-output');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = form.querySelector('[type=submit]');
-    btn.disabled = true;
-    out.removeAttribute('aria-hidden');
-    out.textContent = 'Wysyłanie…';
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-      const j = await res.json().catch(() => ({}));
-      out.textContent = j.message || (res.ok ? 'Dziękujemy, wiadomość została wysłana.' : 'Nie udało się wysłać wiadomości. Zadzwoń: 22 702 54 70.');
-      form.dataset.status = res.ok ? 'sent' : 'failed';
-      if (res.ok) {
-        form.reset();
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'contact_form_submit', form: 'stopka' });
-      }
-    } catch (err) {
-      out.textContent = 'Brak połączenia. Spróbuj ponownie lub zadzwoń: 22 702 54 70.';
-    } finally {
-      btn.disabled = false;
-    }
-  });
-});

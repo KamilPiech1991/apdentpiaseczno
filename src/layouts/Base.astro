@@ -2,6 +2,7 @@
 import '../styles/site.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { SITE, abs } from '../lib/site.js';
 import { orgNode, websiteNode, breadcrumbNode, graph } from '../lib/schema.js';
 
@@ -66,13 +67,19 @@ if (crumbs && path !== '/') nodes.push(breadcrumbNode(path, crumbs));
 <link rel="preconnect" href="https://www.googletagmanager.com">
 {slider && <link rel="stylesheet" href="/vendor/splide.min.css">}
 <script type="application/ld+json" set:html={graph(nodes)} />
+<!-- Consent Mode v2: domyślnie brak zgody, potem stan z banera (CookieConsent.astro) -->
+<script is:inline define:vars={{ hjid: SITE.hotjar }}>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+window.apdApplyConsent=function(c){
+  gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:c.marketing?'granted':'denied',ad_user_data:c.marketing?'granted':'denied',ad_personalization:c.marketing?'granted':'denied'});
+  dataLayer.push({event:'consent_update',consent_analytics:!!c.analytics,consent_marketing:!!c.marketing});
+  if(c.analytics&&!window.hj){(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:hjid,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');}
+};
+try{var c=JSON.parse(localStorage.getItem('apd_consent'));if(c&&Date.now()-c.ts<365*864e5)window.apdApplyConsent(c);}catch(e){}
+</script>
 <!-- Google Tag Manager -->
 <script is:inline define:vars={{ gtm: SITE.gtm }}>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',gtm);</script>
-<!-- Hotjar (ładowany po interakcji/bezczynności, by nie spowalniać strony) -->
-<script is:inline define:vars={{ hjid: SITE.hotjar }}>
-(function(){var load=function(){if(window.hj)return;(function(h,o,t,j,a,r){h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};h._hjSettings={hjid:hjid,hjsv:6};a=o.getElementsByTagName('head')[0];r=o.createElement('script');r.async=1;r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;a.appendChild(r);})(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');};
-if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:4000})}else{setTimeout(load,3000)}})();
-</script>
 </head>
 <body class={bodyClass}>
 <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtm}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -84,6 +91,7 @@ if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:4000})}els
 </main>
 <Footer />
 </div>
+<CookieConsent />
 {slider && <script is:inline src="/vendor/splide.min.js"></script>}
 {slider && <script is:inline>
 if (document.querySelector('.specialize-slider')) new Splide('.specialize-slider',{type:'slide',perPage:4,breakpoints:{1200:{perPage:3},992:{perPage:2},768:{perPage:2},640:{perPage:1}}}).mount();

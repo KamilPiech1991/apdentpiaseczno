@@ -1,0 +1,73 @@
+---
+// Baner zgód na cookies (RODO) + Google Consent Mode v2.
+// Kategorie: niezbędne (zawsze), analityczne (GA/GTM, Hotjar), marketingowe (reklamy Google/Meta).
+// Zgoda zapisywana jest w localStorage pod kluczem "apd_consent" na 12 miesięcy.
+---
+<div id="apd-cc" class="apd-cc" role="dialog" aria-modal="false" aria-labelledby="apd-cc-title" hidden>
+  <div class="apd-cc__box">
+    <p id="apd-cc-title" class="apd-cc__title">Szanujemy Twoją prywatność</p>
+    <p class="apd-cc__text">Używamy plików cookies niezbędnych do działania strony oraz – za Twoją zgodą – analitycznych i marketingowych, aby ulepszać stronę i mierzyć skuteczność reklam. Zgodę możesz w każdej chwili zmienić w stopce („Ustawienia cookies”). Więcej w <a href="/polityka-prywatnosci/">polityce prywatności</a>.</p>
+    <div class="apd-cc__prefs" hidden>
+      <label class="apd-cc__opt"><input type="checkbox" checked disabled> <span><b>Niezbędne</b> – zawsze aktywne, potrzebne do działania strony.</span></label>
+      <label class="apd-cc__opt"><input type="checkbox" name="analytics"> <span><b>Analityczne</b> – statystyki odwiedzin (Google Analytics, Hotjar).</span></label>
+      <label class="apd-cc__opt"><input type="checkbox" name="marketing"> <span><b>Marketingowe</b> – pomiar i personalizacja reklam (Google, Meta).</span></label>
+    </div>
+    <div class="apd-cc__btns">
+      <button type="button" class="apd-btn" data-cc="all">Akceptuję wszystkie</button>
+      <button type="button" class="apd-btn apd-btn--ghost" data-cc="reject">Tylko niezbędne</button>
+      <button type="button" class="apd-cc__link" data-cc="prefs">Ustawienia</button>
+      <button type="button" class="apd-btn apd-btn--ghost" data-cc="save" hidden>Zapisz wybór</button>
+    </div>
+  </div>
+</div>
+<script is:inline>
+(function () {
+  var KEY = 'apd_consent', MAX = 365 * 864e5;
+  var box = document.getElementById('apd-cc');
+  var prefs = box.querySelector('.apd-cc__prefs');
+  var saveBtn = box.querySelector('[data-cc="save"]');
+  function read() { try { var c = JSON.parse(localStorage.getItem(KEY)); return c && Date.now() - c.ts < MAX ? c : null; } catch (e) { return null; } }
+  function open(showPrefs) {
+    var c = read();
+    box.querySelector('[name=analytics]').checked = !!(c && c.analytics);
+    box.querySelector('[name=marketing]').checked = !!(c && c.marketing);
+    prefs.hidden = !showPrefs; saveBtn.hidden = !showPrefs;
+    box.hidden = false;
+  }
+  function save(a, m) {
+    var c = { analytics: a, marketing: m, ts: Date.now() };
+    try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {}
+    window.apdApplyConsent(c);
+    box.hidden = true;
+  }
+  box.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-cc]'); if (!t) return;
+    var k = t.getAttribute('data-cc');
+    if (k === 'all') save(true, true);
+    else if (k === 'reject') save(false, false);
+    else if (k === 'prefs') { prefs.hidden = false; saveBtn.hidden = false; }
+    else if (k === 'save') save(box.querySelector('[name=analytics]').checked, box.querySelector('[name=marketing]').checked);
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); open(true); }
+  });
+  if (!read()) open(false);
+})();
+</script>
+<style is:global>
+.apd-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:100000;display:flex;justify-content:center;pointer-events:none}
+.apd-cc[hidden]{display:none}
+.apd-cc__box{pointer-events:auto;max-width:760px;width:100%;background:#fff;color:#1d2b3a;border-radius:16px;box-shadow:0 20px 60px -10px rgba(0,30,80,.35);padding:22px 24px;font-size:15px;line-height:1.55}
+.apd-cc__title{font-weight:700;font-size:18px;margin:0 0 6px;color:#0a3a8c}
+.apd-cc__text{margin:0 0 14px}
+.apd-cc__text a{text-decoration:underline}
+.apd-cc__prefs{display:grid;gap:8px;margin:0 0 14px}
+.apd-cc__prefs[hidden]{display:none}
+.apd-cc__opt{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.apd-cc__opt input{margin-top:4px;width:18px;height:18px;flex:none}
+.apd-cc__btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.apd-cc__btns .apd-btn{margin:0}
+.apd-cc__btns [hidden]{display:none}
+.apd-cc__link{background:none;border:0;padding:8px 4px;text-decoration:underline;cursor:pointer;color:inherit;font:inherit}
+@media (max-width:640px){.apd-cc{left:8px;right:8px;bottom:8px}.apd-cc__box{padding:18px;font-size:14px}.apd-cc__btns .apd-btn{flex:1 1 100%;text-align:center;justify-content:center}}
+</style>

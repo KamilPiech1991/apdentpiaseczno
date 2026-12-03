@@ -49,8 +49,8 @@ Pole `draft: true` ukrywa wpis. Pole `robots: "noindex, follow"` wyłącza indek
 - obrazy WebP, lazy-loading, preload zdjęcia hero i fontów, brak zbędnego JS z wtyczek WP,
 - strony spamowe po włamaniu na stary WordPress zwracają **410 Gone** (`functions/[[path]].js`, lista w `public/_routes.json`).
 
-## Formularz kontaktowy
-`functions/api/kontakt.js` (Cloudflare Pages Function) wysyła maile przez Resend. W Cloudflare Pages → Settings → Variables and Secrets ustaw: `RESEND_API_KEY`, `MAIL_TO`, `MAIL_FROM`.
+## Cookies
+Baner zgód (RODO + Google Consent Mode v2) jest w `src/components/CookieConsent.astro`. Do czasu zgody GTM działa w trybie „denied”, a Hotjar nie jest ładowany. Link „Ustawienia cookies” jest w stopce.
 
 ## Lokalnie
 ```bash

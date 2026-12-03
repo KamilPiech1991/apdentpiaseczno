@@ -7,7 +7,7 @@ export const SITE = {
   phone: '+48227025470',
   phoneDisplay: '22 702 54 70',
   phone2: '+48883119737',
-  email: 'info@apdent.pl',
+  email: 'kontakt@apdentpiaseczno.pl',
   street: 'ul. Pelikanów 2D',
   postalCode: '05-500',
   city: 'Piaseczno',
