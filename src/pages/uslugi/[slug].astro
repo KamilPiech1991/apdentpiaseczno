@@ -1,0 +1,59 @@
+---
+// Usługi – treść w src/content/uslugi/<slug>.html
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Banner from '../../components/Banner.astro';
+import { services, servicesAlpha, urlOf } from '../../lib/content.js';
+import { pageNode, faqNode, serviceNode } from '../../lib/schema.js';
+
+export function getStaticPaths() {
+  return services.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const path = urlOf(entry);
+const crumbs = [{ name: 'Strona główna', url: '/' }, { name: 'Oferta', url: '/oferta/' }, { name: d.title, url: path }];
+const others = servicesAlpha.filter((s) => s !== entry);
+const description = d.description || d.lead;
+const schema = [
+  pageNode({ url: path, title: d.seoTitle, description, type: 'MedicalWebPage', published: d.published, modified: d.modified, image: d.ogImage,
+    extra: { mainEntity: { '@id': `https://apdentpiaseczno.pl${path}#service` } } }),
+  serviceNode({ url: path, name: d.title, description, image: d.ogImage || d.image }),
+  faqNode(path, entry.html),
+];
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+---
+<Base title={d.seoTitle || `${d.title} - AP Dent`} description={description} path={path} robots={d.robots}
+  ogImage={d.ogImage || d.image} ogImageAlt={d.ogImageAlt}
+  bodyClass="uslugi-template-default single single-uslugi wp-theme-apdent" crumbs={crumbs} schema={schema}
+  preload={d.image ? { src: d.image, srcset: d.imageSrcset, sizes: '(max-width: 960px) 100vw, 40vw' } : null}>
+  <Hero crumbs={crumbs} eyebrow={d.eyebrow || 'Oferta'} title={d.title} lead={d.lead} image={d.image} imageAlt={d.imageAlt}
+    imageSrcset={d.imageSrcset} imageWidth={d.imageWidth} imageHeight={d.imageHeight}
+    ctas={[{ href: '/kontakt/', label: 'Umów wizytę' }, { href: 'tel:+48227025470', label: 'Zadzwoń: 22 702 54 70', ghost: true }]} />
+  <div class="container">
+    <article class="uslugi type-uslugi status-publish format-standard has-post-thumbnail hentry">
+      <div class="entry-content row gx-md-5">
+        <div class="col-md-8 pt-xsmall">
+          <Fragment set:html={entry.html} />
+          <Banner title={d.bannerTitle} />
+        </div>
+        <div class="col-md-4 pt-small">
+          <aside class="apd-side" aria-label="Pozostałe usługi">
+            <div class="apd-side__box">
+              <p class="apd-side__title">Pozostałe usługi</p>
+              <ul class="apd-side__list">
+                {others.map((s) => <li><a href={urlOf(s)}><span>{s.data.navLabel || s.data.title}</span><Fragment set:html={arrow} /></a></li>)}
+              </ul>
+            </div>
+            <div class="apd-side__cta">
+              <p class="apd-side__cta-title">Umów konsultację</p>
+              <p class="apd-side__cta-text">Zadzwoń lub napisz – dobierzemy termin i lekarza.</p>
+              <a class="apd-btn" href="/kontakt/">Umów wizytę</a>
+              <a class="apd-btn apd-btn--ghost" href="tel:+48227025470">Zadzwoń: 22 702 54 70</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </div>
+</Base>

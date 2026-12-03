@@ -1,0 +1,10 @@
+---
+import Archive from '../../../components/Archive.astro';
+import { services } from '../../../lib/content.js';
+import { SITE } from '../../../lib/site.js';
+export function getStaticPaths() {
+  const pages = Math.ceil(services.length / SITE.postsPerPage);
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({ params: { n: String(i + 2) } }));
+}
+---
+<Archive key="uslugi" base="/uslugi/" items={services} page={Number(Astro.params.n)} />

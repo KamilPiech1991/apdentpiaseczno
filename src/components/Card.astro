@@ -1,0 +1,23 @@
+---
+import cards from '../data/cards.json';
+import { urlOf } from '../lib/content.js';
+import { datePL } from '../lib/site.js';
+const { entry, eager = false } = Astro.props;
+const url = urlOf(entry);
+const d = entry.data;
+// miniatura: z archiwum WP, a dla nowych wpisów – pole "card" lub zdjęcie z nagłówka
+const c = d.card ? { src: d.card, alt: d.imageAlt || '', width: 640, height: 427 } : cards[url.replace(/^\/|\/$/g, '')] || (d.image ? { src: d.image, srcset: d.imageSrcset, alt: d.imageAlt || '', width: 640, height: 427 } : null);
+const typeCls = entry.kind === 'usluga' ? 'uslugi type-uslugi' : `post type-post category-${d.category || 'poradnik'}`;
+---
+<div class="col-md-4 mb-4">
+<article class={`${typeCls} status-publish format-standard has-post-thumbnail hentry`}>
+  <a href={url} rel="bookmark">
+    <header class="entry-header">
+      {c && <img width={c.width} height={c.height} src={c.src} srcset={c.srcset || undefined} sizes="(max-width: 767px) 100vw, 33vw" class="attachment-medium_large size-medium_large wp-post-image" alt={c.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+      <div class="entry-meta"><span class="posted-on">Opublikowano <time class="entry-date published" datetime={d.published || d.date}>{datePL(String(d.date))}</time></span></div>
+      <h2 class="h4 entry-title" set:html={d.title} />
+    </header>
+    <p>Przeczytaj</p>
+  </a>
+</article>
+</div>

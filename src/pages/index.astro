@@ -1,0 +1,12 @@
+---
+// Strona główna – treść w src/content/strony/index.html
+import Base from '../layouts/Base.astro';
+import { pages } from '../lib/content.js';
+import { pageNode, faqNode } from '../lib/schema.js';
+const e = pages.find((p) => p.slug === 'index');
+const d = e.data;
+const schema = [pageNode({ url: '/', title: d.seoTitle, description: d.description, published: d.published, modified: d.modified, image: d.ogImage }), faqNode('/', e.html)];
+---
+<Base title={d.seoTitle} description={d.description} path="/" ogImage={d.ogImage} ogImageAlt={d.ogImageAlt} bodyClass={d.bodyClass} schema={schema} slider={e.html.includes('splide')}>
+  <Fragment set:html={e.html} />
+</Base>

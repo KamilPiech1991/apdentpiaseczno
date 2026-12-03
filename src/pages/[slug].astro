@@ -1,0 +1,90 @@
+---
+// Strony (src/content/strony) i wpisy poradnika (src/content/wpisy) pod adresem /<slug>/
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Banner from '../components/Banner.astro';
+import { posts, pages, services, CATEGORIES, urlOf, isIndexable } from '../lib/content.js';
+import { datePL } from '../lib/site.js';
+import { pageNode, articleNode, faqNode } from '../lib/schema.js';
+
+export function getStaticPaths() {
+  return [
+    ...pages.filter((p) => p.slug !== 'index').map((entry) => ({ params: { slug: entry.slug }, props: { entry } })),
+    ...posts.map((entry) => ({ params: { slug: entry.slug }, props: { entry } })),
+  ];
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const path = urlOf(entry);
+const isPost = entry.kind === 'wpis';
+let html = entry.html;
+
+// --- strona "Mapa strony" generowana z aktualnych treści ---
+if (html.includes('<!--HTML_SITEMAP-->')) {
+  const li = (url, t) => `<li class="rank-math-html-sitemap__item"><a href="${url}" class="rank-math-html-sitemap__link">${t}</a></li>`;
+  const sec = (h, items) => `<div class="rank-math-html-sitemap__section"><h2 class="rank-math-html-sitemap__title">${h}</h2><ul class="rank-math-html-sitemap__list">${items.join('')}</ul></div>`;
+  const map = `<div class="rank-math-html-sitemap">${[
+    sec('Strony', pages.filter(isIndexable).map((p) => li(urlOf(p), p.slug === 'index' ? 'Strona główna' : p.data.title))),
+    sec('Usługi', services.map((s) => li(urlOf(s), s.data.title))),
+    sec('Poradnik', posts.map((p) => li(urlOf(p), p.data.title))),
+  ].join('')}</div>`;
+  html = html.replace('<!--HTML_SITEMAP-->', map);
+}
+
+const cat = d.category || 'poradnik';
+const catName = CATEGORIES[cat] || d.categoryName || 'Poradnik';
+const crumbs = isPost
+  ? [{ name: 'Strona główna', url: '/' }, { name: catName, url: `/${cat}/` }, { name: d.title, url: path }]
+  : [{ name: 'Strona główna', url: '/' }, { name: d.title, url: path }];
+
+const idx = posts.indexOf(entry);
+const older = isPost ? posts[idx + 1] : null; // „Poprzedni”
+const newer = isPost ? posts[idx - 1] : null; // „Kolejny”
+
+const description = d.description || d.lead;
+const typeBySlug = { kontakt: 'ContactPage', 'o-nas': 'AboutPage', oferta: 'CollectionPage', 'mapa-strony': 'CollectionPage' };
+const schema = [
+  pageNode({ url: path, title: d.seoTitle, description, type: isPost ? 'WebPage' : typeBySlug[entry.slug] || 'WebPage',
+    published: d.published, modified: d.modified, image: d.ogImage }),
+  isPost && articleNode({ url: path, headline: d.title, description, published: d.published || d.date, modified: d.modified || d.updated, image: d.ogImage || d.image }),
+  faqNode(path, html),
+];
+const eyebrow = d.eyebrow || `${catName} · ${datePL(String(d.date))}`;
+---
+<Base title={d.seoTitle || `${d.title} - AP Dent`} description={description} path={path} robots={d.robots}
+  ogImage={d.ogImage || d.image} ogImageAlt={d.ogImageAlt} ogType={isPost ? 'article' : 'website'}
+  published={isPost ? d.published : undefined} modified={isPost ? d.modified : undefined}
+  bodyClass={d.bodyClass || (isPost ? `post-template-default single single-post single-format-standard wp-theme-apdent` : 'page wp-theme-apdent')}
+  crumbs={crumbs} schema={schema}
+  preload={d.image ? { src: d.image, srcset: d.imageSrcset, sizes: '(max-width: 960px) 100vw, 40vw' } : null}
+  slider={html.includes('splide')}>
+  {isPost ? (
+    <>
+      <Hero crumbs={crumbs} eyebrow={eyebrow} title={d.title} lead={d.lead} image={d.image} imageAlt={d.imageAlt}
+        imageSrcset={d.imageSrcset} imageWidth={d.imageWidth} imageHeight={d.imageHeight}
+        ctas={[{ href: '/kontakt/', label: 'Umów wizytę' }]} />
+      <div class="container">
+        <article class={`post type-post status-publish format-standard has-post-thumbnail hentry category-${cat}`}>
+          <div class="entry-content row gx-5">
+            <div class="col-md-1"></div>
+            <div class="col-md-7 mt-4">
+              <Fragment set:html={html} />
+              <Banner title={d.bannerTitle} />
+            </div>
+            <div class="col-md-4 pt-small"><div class="sidebar"></div></div>
+          </div>
+        </article>
+        <nav class="navigation post-navigation" aria-label="Wpisy">
+          <h2 class="screen-reader-text">Nawigacja wpisu</h2>
+          <div class="nav-links">
+            {older && <div class="nav-previous"><a href={urlOf(older)} rel="prev"><span class="nav-subtitle">Poprzedni:</span> <span class="nav-title" set:html={older.data.title} /></a></div>}
+            {newer && <div class="nav-next"><a href={urlOf(newer)} rel="next"><span class="nav-subtitle">Kolejny:</span> <span class="nav-title" set:html={newer.data.title} /></a></div>}
+          </div>
+        </nav>
+      </div>
+    </>
+  ) : (
+    <Fragment set:html={html} />
+  )}
+</Base>

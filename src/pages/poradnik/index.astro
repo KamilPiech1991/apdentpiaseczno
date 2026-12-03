@@ -1,0 +1,5 @@
+---
+import Archive from '../../components/Archive.astro';
+import { postsIn } from '../../lib/content.js';
+---
+<Archive key="poradnik" base="/poradnik/" items={postsIn('poradnik')} />

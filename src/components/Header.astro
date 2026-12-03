@@ -1,0 +1,12 @@
+---
+// Nagłówek i menu – HTML w src/chrome/header.html (edytuj tam pozycje menu)
+import raw from '../chrome/header.html?raw';
+const { path = '/' } = Astro.props;
+let html = raw;
+if (path !== '/') {
+  // oznacz aktywną pozycję menu (jak w WordPressie)
+  const esc = path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  html = html.replace(new RegExp(`(<li id="menu-item-\\d+" class="[^"]*)("><a href="${esc}")`), '$1 current-menu-item$2 aria-current="page"');
+}
+---
+<Fragment set:html={html} />

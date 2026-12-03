@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+const crumbs = [{ name: 'Strona główna', url: '/' }, { name: 'Nie znaleziono strony', url: '/404/' }];
+---
+<Base title="Nie znaleziono strony - AP Dent" description="Ta strona nie istnieje. Przejdź do oferty gabinetu AP Dent w Piasecznie albo zadzwoń: 22 702 54 70." path="/404/" robots="noindex" bodyClass="error404 wp-theme-apdent">
+  <Hero crumbs={crumbs} eyebrow="Błąd 404" title="Nie znaleziono strony" lead="Strona mogła zostać przeniesiona. Sprawdź naszą ofertę lub skontaktuj się z gabinetem."
+    image="/wp-content/uploads/2023/05/apdent-gabinet1.webp" imageAlt="Gabinet stomatologiczny AP Dent w Piasecznie"
+    ctas={[{ href: '/oferta/', label: 'Zobacz ofertę' }, { href: 'tel:+48227025470', label: 'Zadzwoń: 22 702 54 70', ghost: true }]} />
+</Base>

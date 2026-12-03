@@ -1,0 +1,25 @@
+---
+const { crumbs = [], eyebrow, title, lead, image, imageAlt = '', imageSrcset, imageWidth, imageHeight, ctas = [] } = Astro.props;
+---
+<section class="apd-phero">
+  <div class="apd-wrap apd-phero__grid">
+    <div class="apd-phero__text">
+      <nav aria-label="Okruszki">
+        <ol class="apd-crumbs" data-enter style="--i:0">
+          {crumbs.map((c, i) => i < crumbs.length - 1
+            ? <li><a href={c.url}>{c.name}</a></li>
+            : <li><span aria-current="page">{c.name}</span></li>)}
+        </ol>
+      </nav>
+      {eyebrow && <p class="apd-eyebrow" data-enter style="--i:1">{eyebrow}</p>}
+      <h1 data-enter style="--i:2" set:html={title} />
+      {lead && <p class="apd-lead" data-enter style="--i:3">{lead}</p>}
+      <div class="apd-hero__cta" data-enter style="--i:4">
+        {ctas.map((c) => <a class={`apd-btn ${c.ghost ? 'apd-btn--ghost' : ''}`} href={c.href}>{c.label}</a>)}
+      </div>
+    </div>
+    {image && <div class="apd-phero__media">
+      <figure class="apd-photo"><img src={image} srcset={imageSrcset} sizes={imageSrcset ? '(max-width: 960px) 100vw, 40vw' : undefined} width={imageWidth} height={imageHeight} alt={imageAlt} fetchpriority="high" decoding="async"></figure>
+    </div>}
+  </div>
+</section>

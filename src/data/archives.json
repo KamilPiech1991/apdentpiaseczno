@@ -1,0 +1,47 @@
+{
+  "poradnik": {
+    "seoTitle": "Poradnik stomatologiczny – porady dentystów | AP Dent Piaseczno",
+    "description": "Poradnik stomatologów AP Dent z Piaseczna: leczenie kanałowe, implanty, ortodoncja, higiena i profilaktyka. Praktyczne odpowiedzi na pytania pacjentów.",
+    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large",
+    "ogImage": "/wp-content/uploads/2023/03/gab2.png",
+    "ogImageAlt": "AP Dent - dentysta piaseczno pelikanów",
+    "published": null,
+    "modified": null,
+    "title": "Poradnik",
+    "eyebrow": "Artykuły",
+    "lead": "Porady stomatologów AP Dent: profilaktyka, leczenie i codzienna pielęgnacja zębów.",
+    "image": "/wp-content/uploads/2023/03/endodoncja-1536x1024.webp",
+    "imageAlt": "Gabinet stomatologiczny AP Dent w Piasecznie",
+    "bodyClass": "archive category category-poradnik category-3 wp-custom-logo wp-theme-apdent hfeed"
+  },
+  "bez-kategorii": {
+    "seoTitle": "Bez kategorii - AP Dent",
+    "description": "Artykuły AP Dent Piaseczno bez przypisanej kategorii.",
+    "robots": "noindex, follow",
+    "ogImage": "/wp-content/uploads/2023/03/gab2.png",
+    "ogImageAlt": "AP Dent - dentysta piaseczno pelikanów",
+    "published": null,
+    "modified": null,
+    "title": "Bez kategorii",
+    "eyebrow": "Artykuły",
+    "lead": "Porady stomatologów AP Dent: profilaktyka, leczenie i codzienna pielęgnacja zębów.",
+    "image": "/wp-content/uploads/2023/03/endodoncja-1536x1024.webp",
+    "imageAlt": "Gabinet stomatologiczny AP Dent w Piasecznie",
+    "bodyClass": "archive category category-bez-kategorii category-1 wp-custom-logo wp-theme-apdent hfeed"
+  },
+  "uslugi": {
+    "seoTitle": "Usługi stomatologiczne Piaseczno – pełna oferta | AP Dent",
+    "description": "Wszystkie usługi gabinetu AP Dent w Piasecznie: stomatologia zachowawcza, endodoncja pod mikroskopem, implanty, ortodoncja, protetyka, higiena i RTG.",
+    "robots": "follow, index",
+    "ogImage": "/wp-content/uploads/2023/03/gab2.png",
+    "ogImageAlt": "AP Dent - dentysta piaseczno pelikanów",
+    "published": null,
+    "modified": null,
+    "title": "Usługi",
+    "eyebrow": "Oferta",
+    "lead": "Pełna opieka stomatologiczna dla dzieci i dorosłych w gabinecie przy ul. Pelikanów w Piasecznie.",
+    "image": "/wp-content/uploads/2023/03/endodoncja-1536x1024.webp",
+    "imageAlt": "Gabinet stomatologiczny AP Dent w Piasecznie",
+    "bodyClass": "archive post-type-archive post-type-archive-uslugi wp-custom-logo wp-theme-apdent hfeed"
+  }
+}

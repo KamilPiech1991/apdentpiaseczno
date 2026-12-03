@@ -1,0 +1,12 @@
+---
+// Stopka – HTML w src/chrome/footer.html
+import raw from '../chrome/footer.html?raw';
+const html = raw.replace('<!--YEAR-->', String(new Date().getFullYear()));
+---
+<Fragment set:html={html} />
+<div id="promoPopup" class="promo-popup" role="dialog" aria-label="Promocja">
+  <div class="promo-popup-content">
+    <button type="button" class="promo-popup-close" aria-label="Zamknij">&times;</button>
+    <a href="/promocje/"><img src="/wp-content/uploads/2026/09/popup-bezplatny-przeglad.webp" alt="Bezpłatny przegląd stomatologiczny przy leczeniu – AP Dent Piaseczno" width="800" height="1132" loading="lazy" decoding="async"></a>
+  </div>
+</div>

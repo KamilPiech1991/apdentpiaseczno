@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Card from './Card.astro';
+import archives from '../data/archives.json';
+import { SITE } from '../lib/site.js';
+import { pageNode } from '../lib/schema.js';
+const { key, items, page = 1, base } = Astro.props;
+const a = archives[key];
+const per = SITE.postsPerPage;
+const total = Math.max(1, Math.ceil(items.length / per));
+const list = items.slice((page - 1) * per, page * per);
+const path = page === 1 ? base : `${base}page/${page}/`;
+const name = a.title;
+const crumbs = [{ name: 'Strona główna', url: '/' }, { name, url: base }];
+const title = page === 1 ? a.seoTitle : `${a.seoTitle.replace(/ - AP Dent$/, '')} – strona ${page} - AP Dent`;
+const description = page === 1 ? a.description : `${a.description || ''} Strona ${page}.`.trim();
+const schema = [pageNode({ url: path, title, description, type: 'CollectionPage' })];
+---
+<Base title={title} description={description} path={path} robots={a.robots} bodyClass={a.bodyClass} crumbs={crumbs} schema={schema} ogImage={a.ogImage}
+  preload={page === 1 ? { src: a.image } : null}>
+  <Hero crumbs={crumbs} eyebrow={a.eyebrow} title={name} lead={a.lead} image={a.image} imageAlt={a.imageAlt}
+    ctas={[{ href: '/kontakt/', label: 'Umów wizytę' }, { href: 'tel:+48227025470', label: 'Zadzwoń: 22 702 54 70', ghost: true }]} />
+  <div class="container">
+    <div class="row pb-medium">
+      {list.map((e, i) => <Card entry={e} eager={i < 3} />)}
+      {total > 1 && (
+        <nav class="navigation posts-navigation" aria-label="Wpisy">
+          <h2 class="screen-reader-text">Nawigacja po wpisach</h2>
+          <div class="nav-links">
+            {page < total && <div class="nav-previous"><a href={`${base}page/${page + 1}/`}>Starsze wpisy</a></div>}
+            {page > 1 && <div class="nav-next"><a href={page === 2 ? base : `${base}page/${page - 1}/`}>Nowsze wpisy</a></div>}
+          </div>
+        </nav>
+      )}
+    </div>
+  </div>
+</Base>

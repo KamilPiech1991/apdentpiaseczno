@@ -1,0 +1,20 @@
+# Przekierowania 301 (Cloudflare Pages)
+/aparat-staly-czy-nakladki-co-wybrac-2/ /aparat-staly-czy-nakladki-co-wybrac/ 301
+/sitemap_index.xml /sitemap-index.xml 301
+/post-sitemap.xml /sitemap-index.xml 301
+/page-sitemap.xml /sitemap-index.xml 301
+/uslugi-sitemap.xml /sitemap-index.xml 301
+/category-sitemap.xml /sitemap-index.xml 301
+/feed/ /feed.xml 301
+/comments/feed/ /feed.xml 301
+/category/poradnik/ /poradnik/ 301
+/category/bez-kategorii/ /bez-kategorii/ 301
+/wp-login.php / 301
+/wp-admin/* / 301
+/higienia-zebow-piaseczno-profesjonalna-profilaktyka/ /higiena-zebow-piaseczno-profesjonalna-profilaktyka/ 301
+/leczenie-kanalowe/ /uslugi/endodoncja/ 301
+/licowki/ /licowki-porcelanowe-piaseczno-ceny-rodzaje/ 301
+/uslugi/chirurgia/ /uslugi/chirurgia-implanty-zebow-piaseczno/ 301
+/uslugi/higiena/ /uslugi/higiena-stomatologiczna/ 301
+/uslugi/implanty/ /uslugi/chirurgia-implanty-zebow-piaseczno/ 301
+/uslugi/ortodoncja/ /uslugi/ortodoncja-piaseczno/ 301
